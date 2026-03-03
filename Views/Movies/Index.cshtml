@@ -1,0 +1,48 @@
+@model IEnumerable<MissionAssignment6.Models.Scaffolded.Movie>
+
+@{
+    ViewData["Title"] = "Movie Collection";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="mb-0">Movie Collection</h1>
+    <a class="btn btn-success" asp-controller="Home" asp-action="MovieEntry">Add a Movie</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>Category</th>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Director</th>
+            <th>Rating</th>
+            <th>Edited</th>
+            <th>Copied To Plex</th>
+            <th class="text-end">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Category?.CategoryName</td>
+                <td class="fw-semibold">@movie.Title</td>
+                <td>@movie.Year</td>
+                <td>@movie.Director</td>
+                <td>@movie.Rating</td>
+                <td>@(movie.Edited == 1 ? "Yes" : "No")</td>
+                <td>@(movie.CopiedToPlex == 1 ? "Yes" : "No")</td>
+                <td class="text-end">
+                    <div class="d-flex gap-1 justify-content-end">
+                        <a class="btn btn-sm btn-primary text-nowrap" style="min-width: 5rem;" asp-action="Edit" asp-route-id="@movie.MovieId">Edit</a>
+                        <a class="btn btn-sm btn-danger text-nowrap" style="min-width: 5rem;" asp-action="Delete" asp-route-id="@movie.MovieId">Delete</a>
+                    </div>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
